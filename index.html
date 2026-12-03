@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CareMed — Every Dose, Every Time, With Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{--ind:#3b3f9e;--ind-d:#23265f;--ind-l:#eceefb;--saf:#f2a33a;--saf-l:#fff0d6;--bg:#f6f6fc;--card:#fff;--ink:#1d2040;--mut:#5a5f86;--line:#dcdef2;
+--given:#1f7a4d;--given-bg:#dff3e8;--due:#2557c9;--due-bg:#e1eaff;--up:#6b5bb5;--up-bg:#ebe7fa;--del:#b8620f;--del-bg:#fdebd3;--miss:#b3261e;--miss-bg:#fbe0dd;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ind:#9aa0ff;--ind-d:#0f1030;--ind-l:#23264f;--saf:#f2a33a;--saf-l:#3b2c12;--bg:#12132b;--card:#1b1d3d;--ink:#eceefb;--mut:#aab0d8;--line:#2f3260;
+--given:#6fd8a3;--given-bg:#17402e;--due:#8fb0ff;--due-bg:#1b2c5a;--up:#c0b4ff;--up-bg:#2c2858;--del:#f6b86b;--del-bg:#4a2f10;--miss:#ff9a92;--miss-bg:#4a1c19}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:18px;line-height:1.5}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;color:var(--ink)}
+button,select{font:inherit}button:focus-visible,select:focus-visible{outline:4px solid var(--saf);outline-offset:2px}
+header{background:var(--ind-d);color:#fff;padding:14px clamp(14px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:5px solid var(--saf)}
+.brand{font-family:Fraunces,serif;font-weight:800;font-size:1.7rem}.brand small{display:block;font:400 .8rem "Atkinson Hyperlegible";opacity:.8;margin-top:-4px}
+select{padding:9px 12px;border-radius:12px;border:2px solid #fff;background:#fff;color:#1d2040;min-height:46px}
+main{max-width:980px;margin:0 auto;padding:22px 16px 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px}
+.hero{background:linear-gradient(120deg,var(--ind),var(--ind-d));color:#fff;border:0}.hero h1,.hero h2{color:#fff}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.speak{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:1.1rem}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:16px 0}
+.role{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:20px;cursor:pointer;color:var(--ink);font-weight:700;min-height:130px}
+.role span{display:block;font-size:2.4rem}.role:hover{border-color:var(--ind)}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:50px;font-weight:700;cursor:pointer;background:var(--ind);color:#fff;border-bottom:4px solid var(--saf)}
+.btn.o{background:var(--card);color:var(--ind);border:2px solid var(--ind)}.btn.g{background:var(--given);border-color:#0d4f2f}
+.btn.w{background:var(--card);color:var(--del);border:2px solid var(--del)}.btn.r{background:var(--card);color:var(--miss);border:2px solid var(--miss)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}nav .btn{border-bottom-width:2px}nav .btn.o{border-width:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{border-radius:18px;padding:14px;background:var(--card);border:1px solid var(--line)}.stat b{font:800 2rem Fraunces,serif;display:block}.stat span{color:var(--mut);font-size:.9rem}
+.pill{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.85rem;font-weight:700;white-space:nowrap}
+.s-given{background:var(--given-bg);color:var(--given)}.s-due{background:var(--due-bg);color:var(--due)}.s-up{background:var(--up-bg);color:var(--up)}.s-del{background:var(--del-bg);color:var(--del)}.s-miss{background:var(--miss-bg);color:var(--miss)}
+.tl{border-left:3px solid var(--line);margin-left:8px;padding-left:18px}
+.tli{position:relative;padding:8px 0}.tli:before{content:"";position:absolute;left:-26px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--c,var(--up));border:3px solid var(--bg)}
+.tli .t{font-weight:700;color:var(--mut);font-size:.9rem}
+.alert{background:var(--miss-bg);border:2px solid var(--miss);border-radius:18px;padding:16px;margin-bottom:12px}
+.alert h3{color:var(--miss);font-size:1.1rem}.alert .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.note{background:var(--saf-l);border-left:6px solid var(--saf);border-radius:12px;padding:12px 14px;margin:12px 0}
+.rc{cursor:pointer}.rc:hover{border-color:var(--ind)}
+.circle{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.circle i{font-style:normal;color:var(--mut)}.circle span{background:var(--ind-l);padding:6px 14px;border-radius:20px}
+.big{text-align:center;padding:30px 18px}.big h2{font-size:1.9rem;margin:8px 0}.big .btn{width:100%;font-size:1.2rem;min-height:64px;margin-top:14px}
+.bar{height:10px;border-radius:10px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--given)}
+.hidden{display:none!important}.mut{color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">CareMed<small id="tag"></small></div>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option></select>
+  <button class="btn o" id="snd" aria-pressed="false">🔕 Reminder sound: Off</button>
+</header>
+<main id="app"></main>
+<script>
+const L={
+en:{tag:"Every Dose, Every Time, With Care",hello:"Good day",who:"Who is using CareMed?",cg:"Caregiver",fam:"Family member",adm:"Home administrator",go:"Continue",today:"Today",res:"Residents",round:"Medication Round",due:"Due Now",up:"Upcoming",done:"Completed",att:"Needs Attention",tl:"Medication Timeline",given:"Given",pending:"Due Now",upcoming:"Upcoming",delayed:"Delayed",missed:"Missed",give:"Medicine Given",delay:"Delay",no:"Not Given",review:"Mark as Administered",alert:"Attention Required",notconf:"Not confirmed",circle:"Care Circle",adh:"Medication Adherence",adhn:"Based on recorded medication administration.",care:"Important Care Notes",back:"Back",fsum:"Today’s Care Summary",fmsg:"Medication records are updated by the care team.",rdone:"Round complete",rec:"Recorded",nothing:"Nothing needs attention.",intro:"A calm medicine schedule for residents and caregivers.",listen:"Listen"},
+hi:{tag:"हर खुराक, हर बार, देखभाल के साथ",hello:"नमस्ते",who:"केयरमेड कौन इस्तेमाल कर रहा है?",cg:"देखभालकर्ता",fam:"परिवार का सदस्य",adm:"आश्रम प्रशासक",go:"आगे बढ़ें",today:"आज",res:"निवासी",round:"दवा राउंड",due:"अभी देनी है",up:"आने वाली",done:"पूरी हुई",att:"ध्यान चाहिए",tl:"दवा की समय-रेखा",given:"दी गई",pending:"अभी देनी है",upcoming:"आने वाली",delayed:"देरी",missed:"छूटी",give:"दवा दी गई",delay:"देरी",no:"नहीं दी",review:"दी गई दर्ज करें",alert:"ध्यान आवश्यक",notconf:"पुष्टि नहीं हुई",circle:"केयर सर्कल",adh:"दवा नियमितता",adhn:"दर्ज की गई दवाओं पर आधारित।",care:"ज़रूरी देखभाल नोट",back:"वापस",fsum:"आज का देखभाल सारांश",fmsg:"दवा के रिकॉर्ड देखभाल टीम अपडेट करती है।",rdone:"राउंड पूरा",rec:"दर्ज हुआ",nothing:"किसी ध्यान की ज़रूरत नहीं।",intro:"निवासियों और देखभालकर्ताओं के लिए शांत दवा समय-सारणी।",listen:"सुनें"},
+kn:{tag:"ಪ್ರತಿ ಡೋಸ್, ಪ್ರತಿ ಬಾರಿ, ಕಾಳಜಿಯೊಂದಿಗೆ",hello:"ನಮಸ್ಕಾರ",who:"ಕೇರ್‌ಮೆಡ್ ಯಾರು ಬಳಸುತ್ತಿದ್ದಾರೆ?",cg:"ಆರೈಕೆದಾರ",fam:"ಕುಟುಂಬ ಸದಸ್ಯ",adm:"ಆಶ್ರಮ ನಿರ್ವಾಹಕ",go:"ಮುಂದುವರಿಸಿ",today:"ಇಂದು",res:"ನಿವಾಸಿಗಳು",round:"ಔಷಧ ಸುತ್ತು",due:"ಈಗ ನೀಡಬೇಕು",up:"ಮುಂಬರುವ",done:"ಪೂರ್ಣ",att:"ಗಮನ ಬೇಕು",tl:"ಔಷಧ ಸಮಯರೇಖೆ",given:"ನೀಡಲಾಗಿದೆ",pending:"ಈಗ ನೀಡಬೇಕು",upcoming:"ಮುಂಬರುವ",delayed:"ತಡ",missed:"ತಪ್ಪಿದೆ",give:"ಔಷಧ ನೀಡಲಾಗಿದೆ",delay:"ತಡ",no:"ನೀಡಲಿಲ್ಲ",review:"ನೀಡಲಾಗಿದೆ ಎಂದು ದಾಖಲಿಸಿ",alert:"ಗಮನ ಅಗತ್ಯ",notconf:"ದೃಢೀಕರಣವಿಲ್ಲ",circle:"ಕೇರ್ ಸರ್ಕಲ್",adh:"ಔಷಧ ನಿಯಮಿತತೆ",adhn:"ದಾಖಲಾದ ಔಷಧ ಆಧಾರಿತ.",care:"ಮುಖ್ಯ ಆರೈಕೆ ಟಿಪ್ಪಣಿ",back:"ಹಿಂದೆ",fsum:"ಇಂದಿನ ಆರೈಕೆ ಸಾರಾಂಶ",fmsg:"ಔಷಧ ದಾಖಲೆಗಳನ್ನು ಆರೈಕೆ ತಂಡ ನವೀಕರಿಸುತ್ತದೆ.",rdone:"ಸುತ್ತು ಪೂರ್ಣ",rec:"ದಾಖಲಾಯಿತು",nothing:"ಗಮನ ಅಗತ್ಯವಿಲ್ಲ.",intro:"ನಿವಾಸಿಗಳು ಮತ್ತು ಆರೈಕೆದಾರರಿಗೆ ಶಾಂತ ಔಷಧ ವೇಳಾಪಟ್ಟಿ.",listen:"ಆಲಿಸಿ"}};
+const SL=["8:00 AM","2:00 PM","8:00 PM"];
+const mk=(n,d,s)=>s.split("-").flatMap((v,i)=>v==="1"?[[SL[i],n,d,"up"]]:[]);
+const V="Medicine names copied from the home’s handwritten list — verify spelling against prescriptions.";
+const NA={room:"Not assigned",age:"Age not recorded",doc:"Doctor not recorded",ec:"Contact not recorded"};
+const R=[
+{...NA,n:"Shashidar",note:"Conditions: Fits, Par… (word cut off in list). "+V,meds:[].concat(mk("Levepil","500 mg","1-0-1"),mk("Dexorange","—","0-0-1"),mk("Parkin","—","0-0-1"),mk("Syndopa","—","0-1-0"),mk("Gardinal","—","1-0-0"))},
+{...NA,n:"Muththu Lakshmi",note:"Conditions: BP, Sugar, Psy. "+V,meds:[].concat(mk("Metformin","500 mg","1-0-0"),mk("Amlam","500 mg","1-0-0"),mk("Ecosprin","500 mg","0-1-0"),mk("Emtripfilin","75 mg","0-0-1"),mk("Quitipin","100 mg","0-0-1"),mk("Olang","0.5 mg","0-0-1"))},
+{...NA,n:"Syed Abhid Ulla",note:"Condition: Psy. "+V,meds:[].concat(mk("Parkin","100 mg","1-0-0"),mk("Chlorophomia","100 mg","1-0-0"))},
+{...NA,n:"Mariyamma",note:"Condition: Fits. "+V,meds:[].concat(mk("Levepil","500 mg","1-0-0"),mk("Telman","20 mg","1-0-0"),mk("Gababactic","—","0-0-1"),mk("Emitriptilin","25 mg","0-0-1"))},
+{...NA,n:"Sridhar",note:V,meds:[].concat(mk("Pan-D","—","1-0-0"),mk("Qutipin","100 mg","0-0-1"),mk("Respirodin","0.5 mg","0-0-1"))}];
+function tick(){const d=new Date(),nm=d.getHours()*60+d.getMinutes();let ch=false;R.forEach(r=>{r.meds.forEach(m=>{if(m[3]==="up"&&tmin(m[0])<=nm){m[3]="due";ch=true}});r.g=r.meds.filter(m=>m[3]==="given").length;r.d=r.meds.filter(m=>m[3]==="del").length;r.m=r.meds.filter(m=>m[3]==="miss").length;r.adh=Math.round(100*r.g/r.meds.length)});return ch}
+const S={given:["s-given","✓","given"],due:["s-due","🔵","pending"],up:["s-up","⏰","upcoming"],del:["s-del","🟠","delayed"],miss:["s-miss","🔴","missed"]};
+const C={given:"var(--given)",due:"var(--due)",up:"var(--up)",del:"var(--del)",miss:"var(--miss)"};
+let lang="en",role=null,view="today",pick=null,ri=0,queue=[];
+const t=k=>L[lang][k]||k, $=document.getElementById.bind(document);
+const all=()=>R.flatMap((r,i)=>r.meds.map((m,j)=>({r,i,j,m,time:m[0],s:m[3]})));
+const pill=s=>`<span class="pill ${S[s][0]}">${S[s][1]} ${t(S[s][2])}</span>`;
+const sp=txt=>`<button class="speak" aria-label="${t('listen')}" data-say="${txt.replace(/"/g,'&quot;')}">🔊</button>`;
+function mark(o,s){o.m[3]=s;if(s==="given"){o.r.g++}render()}
+const tmin=x=>{const[a,b]=x.split(" ");let[h,m]=a.split(":").map(Number);if(b==="PM"&&h<12)h+=12;if(b==="AM"&&h===12)h=0;return h*60+m};
+function login(){return `<section class="card hero"><div class="row"><h1>${t("who")}</h1>${sp(t("who"))}</div><p>${t("intro")}</p></section>
+<div class="roles">${[["cg","🧑‍⚕️"],["fam","👨‍👩‍👧"],["adm","🏠"]].map(([k,e])=>`<button class="role" data-role="${k}"><span>${e}</span>${t(k)}</button>`).join("")}</div>`}
+function nav(){return `<nav>${[["today",t("today")],["res",t("res")],["round","🚶 "+t("round")]].map(([k,l])=>`<button class="btn ${view===k?"":"o"}" data-view="${k}">${l}</button>`).join("")}<button class="btn o" data-view="out">${t("back")}</button></nav>`}
+function today(){const a=all(),n=s=>a.filter(x=>x.s===s).length,att=a.filter(x=>x.s==="miss"||x.s==="del");
+return `<div class="card hero"><h2>${t("hello")}, ${t(role)} 👋</h2><p>${n("given")}/${a.length} ✓</p></div>
+<div class="stats"><div class="stat"><b>${n("due")}</b><span>💊 ${t("due")}</span></div><div class="stat"><b>${n("up")}</b><span>⏰ ${t("up")}</span></div><div class="stat"><b>${n("given")}</b><span>✓ ${t("done")}</span></div><div class="stat"><b>${att.length}</b><span>⚠️ ${t("att")}</span></div></div>
+<h2>⚠️ ${t("alert")}</h2><div style="margin:10px 0">${att.length?att.map(x=>`<div class="alert"><h3>${x.r.n}</h3><div>${x.m[1]} • ${x.time} • ${t("notconf")}</div><div class="acts"><button class="btn o" data-open="${x.i}">${t("res")}</button><button class="btn g" data-give="${x.i}-${x.j}">${t("review")}</button></div></div>`).join(""):`<p class="mut">${t("nothing")}</p>`}</div>
+<h2>${t("tl")}</h2><div class="card"><div class="tl">${a.sort((p,q)=>tmin(p.time)-tmin(q.time)).map(x=>`<div class="tli" style="--c:${C[x.s]}"><div class="t">${x.time}</div><div class="row"><span><b>${x.r.n.split(" ")[0]}</b> — ${x.m[1]}</span>${pill(x.s)}</div></div>`).join("")}</div></div>`}
+function resList(){return R.map((r,i)=>{const nx=r.meds.find(m=>m[3]!=="given");return `<div class="card rc" data-open="${i}"><div class="row"><div><h3>👴 ${r.n}</h3><span class="mut">Room ${r.room}</span></div><b>${r.adh}%</b></div><p class="mut">${nx?nx[1]+" • "+nx[0]:"✓"}</p></div>`}).join("")}
+function profile(i){const r=R[i];return `<button class="btn o" data-view="res">← ${t("back")}</button><div class="card" style="margin-top:12px"><h2>👴 ${r.n}</h2><p class="mut">Room ${r.room} • ${r.age} • ${r.doc} • ${r.ec}</p>
+<div class="note"><b>⚠️ ${t("care")}:</b> ${r.note}</div>
+${r.meds.map((m,j)=>`<div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><span>💊 <b>${m[1]}</b> ${m[2]} • ${m[0]}</span><span>${pill(m[3])} ${m[3]!=="given"?`<button class="btn g" data-give="${i}-${j}">✓</button>`:""}</span></div>`).join("")}</div>
+<div class="card"><h3>💙 ${t("circle")}</h3><div class="circle"><span>${r.n}</span><i>→</i><span>${t("cg")}</span><i>→</i><span>${r.doc}</span><i>→</i><span>${r.ec}</span></div></div>
+<div class="card"><h3>${t("adh")}: ${r.adh}%</h3><div class="bar"><i style="width:${r.adh}%"></i></div><p>✓ ${r.g} • 🟠 ${r.d} • 🔴 ${r.m}</p><p class="mut">${t("adhn")}</p></div>`}
+function family(){const r=R[0];return `<div class="card hero"><h2>${r.n} — ${t("fsum")}</h2></div><div class="card">${r.meds.map(m=>`<div class="row" style="padding:8px 0"><span>${m[0]}</span>${pill(m[3]==="miss"?"del":m[3]==="due"?"up":m[3])}</div>`).join("")}<p class="mut">${t("fmsg")}</p></div>`}
+function round(){if(!queue.length)queue=all().filter(x=>x.s!=="given").map(x=>[x.i,x.j]);
+if(ri>=queue.length)return `<div class="card big"><div style="font-size:3rem">✓</div><h2>${t("rdone")}</h2></div>`;
+const[i,j]=queue[ri],r=R[i],m=r.meds[j];return `<div class="card big"><span class="pill s-due">🚶 Room ${r.room.split(" ")[0]}</span><h2>👴 ${r.n}</h2><p>💊 <b>${m[1]}</b> — ${m[2]}<br>🕑 ${m[0]}</p><button class="btn g" data-rgive="1">✓ ${t("give")}</button><p class="mut">${ri+1} / ${queue.length}</p></div>`}
+function render(){tick();document.documentElement.lang=lang;$("tag").textContent=t("tag");let h="";
+if(!role)h=login();else{h=nav();if(role==="fam")h+=family();else if(view==="res")h+=pick!==null?profile(pick):resList();else if(view==="round")h+=round();else h+=today()}
+$("app").innerHTML=h}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.role){role=b.dataset.role;view="today";pick=null;render()}
+else if(b.dataset.view){if(b.dataset.view==="out"){role=null}else{view=b.dataset.view;pick=null;if(view==="round"){queue=[];ri=0}}render()}
+else if(b.dataset.open){view="res";pick=+b.dataset.open;render()}
+else if(b.dataset.give){const[i,j]=b.dataset.give.split("-").map(Number);R[i].meds[j][3]="given";R[i].g++;render()}
+else if(b.dataset.rgive){const[i,j]=queue[ri];R[i].meds[j][3]="given";R[i].g++;ri++;render()}
+else if(b.dataset.say&&"speechSynthesis"in window){const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang={en:"en-IN",hi:"hi-IN",kn:"kn-IN"}[lang];speechSynthesis.cancel();speechSynthesis.speak(u)}});
+$("lang").onchange=e=>{lang=e.target.value;render()};
+let snd=false,timer=null,ctx=null;
+function chime(){try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();[[880,0],[660,.28],[880,.56]].forEach(([f,d])=>{const o=ctx.createOscillator(),g=ctx.createGain(),s=ctx.currentTime+d;o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.3,s+.03);g.gain.exponentialRampToValueAtTime(.0001,s+.25);o.start(s);o.stop(s+.3)})}catch(e){}}
+const DUE={en:n=>`Medicine due for ${n}`,hi:n=>`${n} की दवा का समय हो गया है`,kn:n=>`${n} ಅವರ ಔಷಧದ ಸಮಯವಾಗಿದೆ`};
+let ring=null,snoozeUntil=0;
+function say(){const d=all().filter(x=>x.s==="due");if(!d.length||!("speechSynthesis"in window))return;const u=new SpeechSynthesisUtterance(DUE[lang](d[0].r.n));u.lang={en:"en-IN",hi:"hi-IN",kn:"kn-IN"}[lang];speechSynthesis.cancel();speechSynthesis.speak(u)}
+function stopAlarm(snooze){if(!ring)return;clearInterval(ring.c);clearInterval(ring.v);ring.b.remove();ring=null;if("speechSynthesis"in window)speechSynthesis.cancel();if(snooze)snoozeUntil=Date.now()+300000}
+function remind(){if(tick()&&role)render();if(ring||Date.now()<snoozeUntil||!all().some(x=>x.s==="due"))return;
+const b=document.createElement("div");b.setAttribute("role","alert");b.style.cssText="position:fixed;left:0;right:0;top:0;z-index:99;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;background:#b3261e;color:#fff;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:700;font-size:1.1rem";
+b.innerHTML='<span>🔔 Medicine due now — alarm ringing</span><button class="btn" style="background:#fff;color:#b3261e;border-color:#f2a33a">⏹ Stop alarm</button>';
+b.querySelector("button").onclick=()=>stopAlarm(true);document.body.appendChild(b);
+ring={b,c:setInterval(()=>{if(!snd||!all().some(x=>x.s==="due"))return stopAlarm(false);chime();if(navigator.vibrate)navigator.vibrate(400)},1300),v:setInterval(say,15000)};chime();setTimeout(say,900)}
+$("snd").onclick=()=>{snd=!snd;$("snd").setAttribute("aria-pressed",snd);$("snd").textContent=snd?"🔔 Reminder sound: On":"🔕 Reminder sound: Off";clearInterval(timer);if(snd){remind();timer=setInterval(remind,60000)}};
+render();
+</script>
+</body>
+</html>

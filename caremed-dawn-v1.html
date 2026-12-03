@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CareMed — Every Dose, Every Time, With Care</title>
+<style>
+:root{
+  --dawn1:#f3ddb0; --dawn2:#e8a97a; --moss:#4a6153; --moss-d:#334438; --moss-l:#eef1e9;
+  --clay:#bd6a45; --sky:#4c7f9e;
+  --amber:#c98a2b; --red:#b6503f; --green:#3f8a5c;
+  --paper:#faf6ee; --card:#fffdf9; --ink:#2c2b26; --ink-soft:#75705f; --line:#e6ddc9;
+  --radius:16px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+html,body{height:100%;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;-webkit-font-smoothing:antialiased;}
+h1,h2,h3{font-family:"Iowan Old Style",Georgia,serif;margin:0;}
+.ui{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+button{font-family:inherit;cursor:pointer;}
+
+/* Top bar */
+header{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,var(--moss-d),var(--moss));color:#fff;padding:calc(16px + env(safe-area-inset-top,0px)) 22px 16px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+header .brand{display:flex;align-items:baseline;gap:9px;font-size:1.5rem;font-weight:600;letter-spacing:-.01em;}
+header .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--dawn2);display:inline-block;}
+header .tag{font-family:"Iowan Old Style",Georgia,serif;font-style:italic;font-size:.85rem;opacity:.85;}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:10px 16px 0;background:var(--moss-d);}
+nav.tabs button{background:none;border:none;color:#d8e0d2;padding:10px 15px;border-radius:12px 12px 0 0;font-size:.88rem;white-space:nowrap;font-family:sans-serif;letter-spacing:.01em;}
+nav.tabs button.active{background:var(--paper);color:var(--moss-d);font-weight:600;}
+
+main{max-width:900px;margin:0 auto;padding:22px 18px 60px;}
+.hidden{display:none !important;}
+
+.hero{display:flex;align-items:center;gap:20px;margin-bottom:22px;}
+.hero-orb{flex:none;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 32% 30%,var(--dawn1),var(--dawn2) 70%);box-shadow:0 8px 22px rgba(232,169,122,.35);}
+.hello{font-size:1.9rem;letter-spacing:-.01em;}
+.sub{color:var(--ink-soft);font-family:sans-serif;font-size:.92rem;margin-top:4px;line-height:1.5;max-width:44ch;}
+
+.search-row{display:flex;gap:8px;margin-bottom:22px;}
+.search-row input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:.95rem;background:var(--card);font-family:sans-serif;}
+.mic{width:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:1.1rem;}
+
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px;}
+@media(max-width:640px){.stat-grid{grid-template-columns:repeat(2,1fr);}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;}
+.stat .n{font-size:1.9rem;font-weight:600;}
+.stat .l{font-family:sans-serif;font-size:.8rem;color:var(--ink-soft);}
+.stat.due .n{color:var(--sky);} .stat.up .n{color:var(--amber);}
+.stat.done .n{color:var(--green);} .stat.att .n{color:var(--red);}
+
+h2.section{font-size:1.15rem;margin:26px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);}
+
+.timeline{position:relative;padding-left:22px;}
+.timeline::before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:1px;background:var(--line);}
+.trow{position:relative;padding:10px 0 10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+.trow::before{content:"";position:absolute;left:-22px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--dot,var(--sky));}
+.trow .who{font-weight:600;}
+.trow .meta{font-family:sans-serif;font-size:.82rem;color:var(--ink-soft);}
+.tm{font-family:sans-serif;font-size:.78rem;color:var(--ink-soft);min-width:60px;}
+.badge{font-family:sans-serif;font-size:.72rem;padding:3px 9px;border-radius:20px;font-weight:600;white-space:nowrap;}
+.b-given{background:#e3f2e7;color:var(--green);} .b-pending{background:#faf0dd;color:var(--amber);}
+.b-upcoming{background:#e6f0f5;color:var(--sky);} .b-delayed{background:#f7e6dc;color:var(--clay);}
+.b-missed{background:#f8e2de;color:var(--red);}
+
+/* cards */
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px;cursor:pointer;transition:border-color .15s;}
+.rcard:hover{border-color:var(--moss);}
+.rcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.rcard .name{font-size:1.05rem;font-weight:600;}
+.rcard .room{font-family:sans-serif;font-size:.78rem;color:var(--ink-soft);}
+.rcard .next{font-family:sans-serif;font-size:.85rem;color:var(--moss-d);margin-top:8px;}
+
+/* medication now overlay */
+.overlay{position:fixed;inset:0;background:rgba(30,35,30,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;}
+.med-card{background:var(--card);border-radius:20px;max-width:420px;width:100%;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.25);}
+.med-card .bell{font-family:sans-serif;font-size:.75rem;letter-spacing:.03em;color:var(--sky);font-weight:700;margin-bottom:10px;}
+.med-card .rname{font-size:1.4rem;margin-bottom:2px;}
+.med-card .rroom{font-family:sans-serif;font-size:.85rem;color:var(--ink-soft);margin-bottom:16px;}
+.med-line{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-family:sans-serif;font-size:.92rem;}
+.med-line b{font-family:"Iowan Old Style",Georgia,serif;}
+.instr{background:var(--moss-l);border-radius:10px;padding:10px 12px;margin-top:14px;font-family:sans-serif;font-size:.85rem;color:var(--moss-d);}
+.med-actions{display:flex;flex-direction:column;gap:8px;margin-top:18px;}
+.med-actions button{padding:13px;border-radius:12px;border:none;font-size:.95rem;font-weight:600;font-family:sans-serif;}
+.btn-given{background:var(--green);color:#fff;}
+.btn-delay{background:#fff;border:1px solid var(--amber) !important;color:var(--amber);}
+.btn-notgiven{background:#fff;border:1px solid var(--red) !important;color:var(--red);}
+.btn-close{background:none;color:var(--ink-soft);text-decoration:underline;}
+.confirm{text-align:center;padding:10px 0;}
+.confirm .check{font-size:2.2rem;color:var(--green);}
+
+/* profile */
+.profile-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px;}
+.abt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;font-family:sans-serif;font-size:.85rem;margin-bottom:18px;}
+.abt .l{color:var(--ink-soft);font-size:.72rem;text-transform:none;}
+.notes{background:#fbeee7;border-left:4px solid var(--clay);border-radius:10px;padding:14px;font-family:sans-serif;font-size:.88rem;margin:16px 0;}
+.circle{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:14px 0;font-family:sans-serif;font-size:.9rem;}
+.circle .node{padding:8px 14px;border:1px solid var(--line);border-radius:20px;background:var(--card);}
+.adh{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:14px 0;}
+.adh .pct{font-size:2rem;font-weight:700;color:var(--moss-d);}
+.adh .sub2{font-family:sans-serif;font-size:.78rem;color:var(--ink-soft);}
+
+/* attention */
+.att-card{background:#fdf3f1;border:1px solid #f0c6bb;border-radius:var(--radius);padding:16px;margin-bottom:12px;}
+.att-card .h{font-family:sans-serif;font-weight:700;color:var(--red);font-size:.85rem;margin-bottom:6px;}
+.att-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.att-btns button{font-family:sans-serif;font-size:.8rem;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;}
+
+/* shift */
+.shift-hero{background:var(--moss-d);color:#fff;border-radius:var(--radius);padding:20px;margin-bottom:18px;}
+.shift-hero .t{font-family:sans-serif;font-size:.8rem;opacity:.8;}
+.shift-hero .time{font-size:1.5rem;margin:4px 0 10px;}
+.shift-stats{display:flex;gap:16px;font-family:sans-serif;font-size:.85rem;}
+
+.roundwrap{text-align:center;padding:20px 0;}
+.roundcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;max-width:380px;margin:0 auto;}
+.roundcard .rn{font-family:sans-serif;font-size:.8rem;color:var(--moss-d);font-weight:700;}
+.progress{font-family:sans-serif;font-size:.78rem;color:var(--ink-soft);margin-top:14px;}
+
+.footer-note{text-align:center;color:var(--ink-soft);font-family:sans-serif;font-size:.75rem;margin-top:30px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">💊 CareMed</div>
+  <div class="tag">Every Dose, Every Time, With Care</div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"></main>
+
+<script>
+// ---------- Data ----------
+let residents = [
+  {id:1, name:"Ravi Kumar", room:"204", bed:"A", age:72, contact:"Daughter — Anita", doctor:"Dr. Sharma",
+   notes:"Allergic to Penicillin. Give Metformin with food.",
+   meds:[
+     {time:"8:00 AM", name:"Amlodipine", dose:"5 mg", food:"After food", status:"given", given:"8:03 AM by Anjali"},
+     {time:"2:00 PM", name:"Metformin", dose:"500 mg", food:"After food", status:"due", instr:"Give with water."},
+     {time:"4:00 PM", name:"Eye Drops", dose:"1 drop each eye", food:"—", status:"upcoming"}
+   ], adherence:96, given:24, delayed:1, missed:0},
+  {id:2, name:"Lakshmi Devi", room:"205", bed:"A", age:68, contact:"Son — Vikram", doctor:"Dr. Rao",
+   notes:"No known allergies.",
+   meds:[
+     {time:"10:30 AM", name:"Vitamin D", dose:"1000 IU", food:"After food", status:"given", given:"10:32 AM by Anjali"},
+     {time:"2:00 PM", name:"Calcium", dose:"500 mg", food:"After food", status:"upcoming"}
+   ], adherence:100, given:20, delayed:0, missed:0},
+  {id:3, name:"Suresh Kumar", room:"206", bed:"B", age:75, contact:"Daughter — Priya", doctor:"Dr. Sharma",
+   notes:"Diabetic. Monitor for dizziness.",
+   meds:[
+     {time:"8:00 AM", name:"Amlodipine", dose:"5 mg", food:"After food", status:"missed"},
+     {time:"1:00 PM", name:"Diabetes Medicine", dose:"500 mg", food:"Before food", status:"due"}
+   ], adherence:88, given:19, delayed:2, missed:1},
+  {id:4, name:"Meena Iyer", room:"207", bed:"A", age:70, contact:"Niece — Kavya", doctor:"Dr. Rao",
+   notes:"Mild hearing impairment — speak clearly and slowly.",
+   meds:[
+     {time:"2:00 PM", name:"Calcium", dose:"500 mg", food:"After food", status:"upcoming"}
+   ], adherence:98, given:23, delayed:1, missed:0}
+];
+let activeTab = "dashboard";
+let roundIndex = 0;
+let roundQueue = [];
+
+const statusMeta = {
+  given:{dot:"var(--green)", badge:"b-given", label:"✓ Given"},
+  pending:{dot:"var(--amber)", badge:"b-pending", label:"🟡 Pending"},
+  due:{dot:"var(--sky)", badge:"b-upcoming", label:"🔵 Due Now"},
+  upcoming:{dot:"var(--sky)", badge:"b-upcoming", label:"🔵 Upcoming"},
+  delayed:{dot:"var(--clay)", badge:"b-delayed", label:"🟠 Delayed"},
+  missed:{dot:"var(--red)", badge:"b-missed", label:"🔴 Missed"}
+};
+
+const tabDefs = [
+  ["dashboard","Dashboard"],["residents","Residents"],["shift","My Shift"],["round","Medication Round"]
+];
+
+function el(html){ const d=document.createElement('div'); d.innerHTML=html; return d.firstElementChild; }
+
+function renderTabs(){
+  const nav = document.getElementById('tabs'); nav.innerHTML='';
+  tabDefs.forEach(([id,label])=>{
+    const b = el(`<button class="${id===activeTab?'active':''}">${label}</button>`);
+    b.onclick=()=>{activeTab=id; render();};
+    nav.appendChild(b);
+  });
+}
+
+function allMedsFlat(){
+  let out=[];
+  residents.forEach(r=> r.meds.forEach(m=> out.push({...m, resident:r})));
+  return out;
+}
+
+function render(){
+  renderTabs();
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+  if(activeTab==='dashboard') main.appendChild(renderDashboard());
+  if(activeTab==='residents') main.appendChild(renderResidents());
+  if(activeTab==='shift') main.appendChild(renderShift());
+  if(activeTab==='round') main.appendChild(renderRound());
+}
+
+// ---------- Dashboard ----------
+function renderDashboard(){
+  const meds = allMedsFlat();
+  const due = meds.filter(m=>m.status==='due').length;
+  const up = meds.filter(m=>m.status==='upcoming').length;
+  const done = meds.filter(m=>m.status==='given').length;
+  const att = meds.filter(m=>m.status==='missed'||m.status==='delayed').length;
+
+  const hour = new Date().getHours();
+  const greet = hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";
+  const wrap = el(`<div></div>`);
+  wrap.innerHTML = `
+    <div class="hero">
+      <div class="hero-orb"></div>
+      <div class="hero-text">
+        <div class="hello">${greet}, Anjali.</div>
+        <div class="sub">${done} of ${meds.length} doses given so far — ${due} due right now, ${att} waiting on your attention.</div>
+      </div>
+    </div>
+    <div class="search-row">
+      <input id="search" placeholder="🔍 Search resident, room, or medicine...">
+      <button class="mic" title="Voice search">🎤</button>
+    </div>
+    <div class="stat-grid">
+      <div class="stat due"><div class="n">${due}</div><div class="l">💊 Due Now</div></div>
+      <div class="stat up"><div class="n">${up}</div><div class="l">⏰ Upcoming</div></div>
+      <div class="stat done"><div class="n">${done}</div><div class="l">✓ Completed</div></div>
+      <div class="stat att"><div class="n">${att}</div><div class="l">⚠️ Attention Needed</div></div>
+    </div>
+    <h2 class="section">Medication Timeline</h2>
+    <div class="timeline" id="tl"></div>
+    <h2 class="section">⚠️ Attention Required</h2>
+    <div id="attn"></div>
+  `;
+  const tl = wrap.querySelector('#tl');
+  meds.sort((a,b)=> a.time.localeCompare(b.time)).forEach(m=>{
+    const sm = statusMeta[m.status];
+    const row = el(`<div class="trow" style="--dot:${sm.dot}">
+      <div><div class="tm">${m.time}</div></div>
+      <div style="flex:1"><span class="who">${m.resident.name}</span> — <span class="meta">${m.name} ${m.dose}</span></div>
+      <span class="badge ${sm.badge}">${sm.label}</span>
+    </div>`);
+    row.onclick=()=> openMed(m);
+    tl.appendChild(row);
+  });
+  const attnWrap = wrap.querySelector('#attn');
+  const attnMeds = meds.filter(m=>m.status==='missed');
+  if(attnMeds.length===0){ attnWrap.appendChild(el(`<div class="sub" style="font-family:sans-serif">Nothing needs attention right now.</div>`)); }
+  attnMeds.forEach(m=> attnWrap.appendChild(renderAttentionCard(m)));
+
+  wrap.querySelector('#search').addEventListener('input', (e)=>{
+    const q = e.target.value.toLowerCase();
+    if(!q) return;
+    // simple scroll-to feedback not required for lean build
+  });
+  return wrap;
+}
+
+function renderAttentionCard(m){
+  const c = el(`<div class="att-card">
+    <div class="h">⚠️ ATTENTION REQUIRED</div>
+    <div style="font-weight:600">${m.resident.name}</div>
+    <div class="sub2" style="font-family:sans-serif;font-size:.85rem;color:var(--ink-soft)">Medicine: ${m.name} · Scheduled: ${m.time} · Status: Not confirmed</div>
+    <div class="att-btns">
+      <button>Review Record</button>
+      <button>Contact Caregiver</button>
+      <button id="markgiven">Mark as Administered</button>
+    </div>
+  </div>`);
+  c.querySelector('#markgiven').onclick=()=>{ m.status='given'; m.given='Just now by Anjali'; saveState(); render(); };
+  return c;
+}
+
+// ---------- Medication Now overlay ----------
+function openMed(m){
+  if(m.status==='given') return;
+  const overlay = el(`<div class="overlay"></div>`);
+  const card = el(`<div class="med-card">
+    <div class="bell">🔔 MEDICATION ${m.status==='due'?'DUE NOW':'SCHEDULED'}</div>
+    <div class="rname">${m.resident.name}</div>
+    <div class="rroom">Room ${m.resident.room} • Bed ${m.resident.bed}</div>
+    <div class="med-line"><span>💊 Medicine</span><b>${m.name}</b></div>
+    <div class="med-line"><span>Dose</span><b>${m.dose}</b></div>
+    <div class="med-line"><span>🕑 Scheduled</span><b>${m.time}</b></div>
+    <div class="med-line"><span>🍽️ Instructions</span><b>${m.food}</b></div>
+    ${m.instr? `<div class="instr"><b>Special instruction:</b> ${m.instr}</div>`:''}
+    <div class="med-actions" id="actions">
+      <button class="btn-given">✓ MEDICINE GIVEN</button>
+      <button class="btn-delay">⏰ DELAY</button>
+      <button class="btn-notgiven">✕ NOT GIVEN</button>
+      <button class="btn-close">Close</button>
+    </div>
+  </div>`);
+  overlay.appendChild(card);
+  document.body.appendChild(overlay);
+  overlay.onclick=(e)=>{ if(e.target===overlay) overlay.remove(); };
+  const [given, delay, notgiven, close] = card.querySelectorAll('#actions button');
+  given.onclick=()=>{
+    m.status='given'; m.given='Just now by Anjali'; saveState();
+    card.querySelector('#actions').outerHTML = `<div class="confirm"><div class="check">✓</div><div style="font-weight:600;margin-top:6px">Medication recorded successfully</div><div class="sub2" style="font-family:sans-serif;color:var(--ink-soft);margin-top:4px">Administered just now by Anjali</div></div>`;
+    setTimeout(()=>{ overlay.remove(); render(); }, 1400);
+  };
+  delay.onclick=()=>{ m.status='delayed'; saveState(); overlay.remove(); render(); };
+  notgiven.onclick=()=>{ m.status='missed'; saveState(); overlay.remove(); render(); };
+  close.onclick=()=> overlay.remove();
+}
+
+// ---------- Residents ----------
+function renderResidents(){
+  const wrap = el(`<div><h2 class="section" style="border:none;margin-top:0">Residents</h2><div id="list"></div><div id="profile"></div></div>`);
+  const list = wrap.querySelector('#list');
+  residents.forEach(r=>{
+    const nextMed = r.meds.find(m=>m.status!=='given');
+    const c = el(`<div class="rcard">
+      <div class="rcard-top">
+        <div><div class="name">👴 ${r.name}</div><div class="room">Room ${r.room} • Bed ${r.bed}</div></div>
+        <span class="badge" style="background:var(--moss-l);color:var(--moss-d)">${r.adherence}% adherence</span>
+      </div>
+      ${nextMed? `<div class="next">Next: ${nextMed.name} at ${nextMed.time}</div>` : `<div class="next">All medicines given today ✓</div>`}
+    </div>`);
+    c.onclick=()=> renderProfile(r, wrap.querySelector('#profile'));
+    list.appendChild(c);
+  });
+  return wrap;
+}
+
+function renderProfile(r, container){
+  container.innerHTML = '';
+  const p = el(`<div style="margin-top:10px;border-top:2px solid var(--moss);padding-top:18px">
+    <div class="profile-head">
+      <div><h2>👴 ${r.name}</h2><div class="sub" style="margin:2px 0 0">Room ${r.room} • Bed ${r.bed}</div></div>
+      <span class="badge" style="background:var(--moss-l);color:var(--moss-d)">${r.adherence}% adherence</span>
+    </div>
+    <div class="abt">
+      <div><div class="l">Age</div>${r.age}</div>
+      <div><div class="l">Emergency Contact</div>${r.contact}</div>
+      <div><div class="l">Doctor</div>${r.doctor}</div>
+    </div>
+    <h2 class="section">Today's Medicines</h2>
+    <div id="meds"></div>
+    <div class="notes"><b>⚠️ Important Care Notes:</b> ${r.notes}</div>
+    <h2 class="section">💙 Care Circle</h2>
+    <div class="circle">
+      <div class="node">Resident — ${r.name}</div>
+      <div class="node">Caregiver — Anjali (Shift 2–8 PM)</div>
+      <div class="node">Doctor — ${r.doctor}</div>
+      <div class="node">Emergency Contact — ${r.contact}</div>
+    </div>
+    <h2 class="section">Medication Adherence</h2>
+    <div class="adh">
+      <div class="pct">${r.adherence}%</div>
+      <div><div class="ui" style="font-size:.85rem">✓ ${r.given} given · 🟠 ${r.delayed} delayed · ✕ ${r.missed} missed</div>
+      <div class="sub2">Based on recorded medication administration.</div></div>
+    </div>
+  </div>`);
+  const medsWrap = p.querySelector('#meds');
+  r.meds.forEach(m=>{
+    const sm = statusMeta[m.status];
+    const row = el(`<div class="rcard" style="cursor:${m.status==='given'?'default':'pointer'}">
+      <div class="rcard-top">
+        <div><div class="name" style="font-size:.95rem">💊 ${m.name} — ${m.dose}</div>
+          <div class="meta" style="font-family:sans-serif;font-size:.8rem;color:var(--ink-soft)">🕑 ${m.time} · ${m.food}</div></div>
+        <span class="badge ${sm.badge}">${sm.label}</span>
+      </div>
+    </div>`);
+    if(m.status!=='given') row.onclick=()=> openMed({...m, resident:r});
+    medsWrap.appendChild(row);
+  });
+  container.appendChild(p);
+  p.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// ---------- My Shift ----------
+function renderShift(){
+  const meds = allMedsFlat();
+  const done = meds.filter(m=>m.status==='given').length;
+  const up = meds.filter(m=>m.status==='upcoming'||m.status==='due').length;
+  const att = meds.filter(m=>m.status==='missed'||m.status==='delayed').length;
+  const wrap = el(`<div>
+    <div class="shift-hero">
+      <div class="t">YOUR SHIFT</div>
+      <div class="time">2:00 PM – 8:00 PM</div>
+      <div class="shift-stats">
+        <div>${meds.length} Medication Tasks</div>
+        <div>✓ ${done} Completed</div>
+        <div>🟡 ${up} Upcoming</div>
+        <div>⚠️ ${att} Need Attention</div>
+      </div>
+    </div>
+    <h2 class="section" style="margin-top:0">Task List</h2>
+    <div id="tasks"></div>
+  </div>`);
+  const tasks = wrap.querySelector('#tasks');
+  meds.sort((a,b)=> a.time.localeCompare(b.time)).forEach(m=>{
+    const sm = statusMeta[m.status];
+    const row = el(`<div class="rcard" style="cursor:${m.status==='given'?'default':'pointer'}">
+      <div class="rcard-top">
+        <div><div class="name" style="font-size:.95rem">${m.resident.name} — ${m.name}</div>
+          <div class="meta" style="font-family:sans-serif;font-size:.8rem;color:var(--ink-soft)">Room ${m.resident.room} · 🕑 ${m.time}</div></div>
+        <span class="badge ${sm.badge}">${sm.label}</span>
+      </div>
+    </div>`);
+    if(m.status!=='given') row.onclick=()=> openMed(m);
+    tasks.appendChild(row);
+  });
+  return wrap;
+}
+
+// ---------- Medication Round ----------
+function buildRoundQueue(){
+  roundQueue = allMedsFlat().filter(m=>m.status!=='given');
+  roundIndex = 0;
+}
+function renderRound(){
+  if(roundQueue.length===0) buildRoundQueue();
+  const wrap = el(`<div class="roundwrap"></div>`);
+  if(roundIndex >= roundQueue.length){
+    wrap.innerHTML = `<div class="roundcard"><div style="font-size:2.2rem">✓</div><h2 style="margin-top:10px">Round complete</h2><div class="sub2" style="font-family:sans-serif;color:var(--ink-soft);margin-top:6px">All pending medicines for this round have been recorded.</div></div>`;
+    return wrap;
+  }
+  const m = roundQueue[roundIndex];
+  const card = el(`<div class="roundcard">
+    <div class="rn">🚶 ROOM ${m.resident.room}</div>
+    <h2 style="margin-top:10px">👴 ${m.resident.name}</h2>
+    <div class="med-line"><span>💊 Medicine</span><b>${m.name} — ${m.dose}</b></div>
+    <div class="med-line"><span>🕑 Time</span><b>${m.time}</b></div>
+    <button class="btn-given" style="width:100%;padding:14px;border-radius:12px;border:none;font-family:sans-serif;font-weight:600;margin-top:16px;font-size:.95rem">✓ Give Medicine</button>
+    <div class="progress">Resident ${roundIndex+1} of ${roundQueue.length}</div>
+  </div>`);
+  card.querySelector('button').onclick=()=>{
+    m.status='given'; m.given='Just now by Anjali'; saveState();
+    roundIndex++;
+    render();
+  };
+  wrap.appendChild(card);
+  return wrap;
+}
+
+let db = null;
+let saveTimer = null;
+function saveState(){
+  if(!db) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async ()=>{
+    try{ await db.doc('state/residents').set({residents}); }catch(e){ console.error('save failed', e); }
+  }, 250);
+}
+async function initDB(){
+  try{ db = (typeof claude!=='undefined') ? await claude.use('db') : null; }catch(e){ db = null; }
+  if(db){
+    try{
+      const snap = await db.doc('state/residents').get();
+      if(snap.exists && snap.data() && snap.data().residents){
+        residents = snap.data().residents;
+      } else {
+        await db.doc('state/residents').set({residents});
+      }
+    }catch(e){ console.error('load failed', e); }
+    db.doc('state/residents').onSnapshot((snap)=>{
+      if(snap.exists){
+        const d = snap.data();
+        if(d && d.residents) { residents = d.residents; render(); }
+      }
+    }, (e)=> console.error('sync error', e));
+  }
+  render();
+}
+initDB();
+</script>
+</body>
+</html>
